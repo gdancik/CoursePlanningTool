@@ -383,6 +383,7 @@ const components: ComponentTestDefinition[] = [
         name: "Five Core Competencies renders",
         component: {
             type: "FiveCoreCompetencies",
+            id: "lo_five_core_competencies",
             competencies: []
         }
     },

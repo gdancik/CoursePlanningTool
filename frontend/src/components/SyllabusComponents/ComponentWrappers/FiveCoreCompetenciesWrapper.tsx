@@ -1,6 +1,8 @@
 import React from "react";
 
-import {parseStringArray} from "../../../utils/PageRenderEngine/typeGuards";
+import { parseStringArray } from
+    "../../../utils/PageRenderEngine/typeGuards";
+
 import { FiveCoreCompetencies } from
     "../../../screens/SyllabusView/Learning Outcomes/FiveCoreCompetencies";
 
@@ -10,7 +12,8 @@ import {
     FormValue,
 } from "../../../utils/PageRenderEngine/types";
 
-import {JsonRenderComponent} from "../../../utils/PageRenderEngine/jsonRenderer";
+import { JsonRenderComponent } from
+    "../../../utils/PageRenderEngine/jsonRenderer";
 
 interface FiveCoreCompetenciesWrapperProps {
     component: FiveCoreCompetenciesComponent;
@@ -24,16 +27,23 @@ export default function FiveCoreCompetenciesWrapper({
     onChange,
 }: FiveCoreCompetenciesWrapperProps) {
 
-    const rawValue = formData[component.id];
+    const fieldId = component.id;
+    const rawValue = formData[fieldId];
+    const value = parseStringArray(rawValue) ?? [];
 
+    const handleChange = (id: string, checked: boolean) => {
+        const nextValue = checked
+            ? Array.from(new Set([...value, id]))
+            : value.filter(selectedId => selectedId !== id);
 
-    const value = parseStringArray(formData[component.id]) ?? [];
+        onChange(fieldId, nextValue);
+    };
 
     return (
         <FiveCoreCompetencies
             five={component.competencies ?? []}
             value={value}
-            onChange={(value) => onChange(component.id, value)}
+            onChange={handleChange}
         >
             {component.content?.map((child, index) => (
                 <JsonRenderComponent

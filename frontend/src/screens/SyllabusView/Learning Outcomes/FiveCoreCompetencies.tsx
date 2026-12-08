@@ -1,26 +1,20 @@
-
-import AdditionalCompetenciesImage from "../../../assets/images/AdditionalCompetencies.png";
-import KnowledgeTable from "../../../assets/images/Knowledge_table.png";
-import SkillsTable from "../../../assets/images/Skill_table.png";
-import AttitudeTable from "../../../assets/images/Attitudes_Table.png";
-import {getImageSource} from "../../../components/SyllabusComponents/Image";
-import { ReactNode } from "react";
+import React, { ReactNode } from "react";
+import { getImageSource } from "../../../components/SyllabusComponents/Image";
 
 export interface CoreCompetencyInterface {
     id: string;
-    required: boolean;
+    required?: boolean;
     icon: string;
     alt: string;
     content: string;
-};
+}
+
 export interface FiveCoreCompetenciesProps {
     five: CoreCompetencyInterface[];
     value: string[];
-    onChange: (value: string[]) => void;
+    onChange: (id: string, checked: boolean) => void;
     children?: ReactNode;
 }
-
-
 
 export const FiveCoreCompetencies = ({
     five,
@@ -28,15 +22,6 @@ export const FiveCoreCompetencies = ({
     onChange,
     children,
 }: FiveCoreCompetenciesProps) => {
-
-    const handleSelection = (id: string) => {
-        onChange(
-            value.includes(id)
-                ? value.filter(selectedId => selectedId !== id)
-                : [...value, id]
-        );
-    };
-
     return (
         <div className="background-area">
             <h2 className="core-title">
@@ -51,24 +36,35 @@ export const FiveCoreCompetencies = ({
 
             <div className="core-competency-row">
                 {five.map(competency => {
-                    const isSelected = value.includes(competency.id);
+                    const checked = value.includes(competency.id);
 
                     return (
-                        <button
+                        <label
                             key={competency.id}
-                            type="button"
-                            aria-pressed={isSelected}
-                            onClick={() => handleSelection(competency.id)}
                             className={`
                                 core-competency-card
-                                cursor-pointer rounded-lg border-2
-                                transition-colors duration-150
-                                ${isSelected
-                                    ? "border-blue-500 bg-blue-50"
-                                    : "border-transparent hover:border-blue-300"
+                                relative cursor-pointer rounded-lg
+                                border-2 transition-colors duration-150
+                                focus-within:ring-2 focus-within:ring-blue-400
+                                ${checked
+                                    ? "!border-blue-500 !bg-blue-50"
+                                    : "!border-transparent hover:!border-blue-300"
                                 }
                             `}
                         >
+                            <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={e =>
+                                    onChange(
+                                        competency.id,
+                                        e.target.checked
+                                    )
+                                }
+                                className="sr-only"
+                                aria-label={competency.alt}
+                            />
+
                             <img
                                 src={getImageSource(competency.icon)}
                                 alt={competency.alt}
@@ -76,7 +72,13 @@ export const FiveCoreCompetencies = ({
                             />
 
                             <p>{competency.content}</p>
-                        </button>
+
+                            {checked && (
+                                <span className="text-blue-600 font-semibold">
+                                    Selected
+                                </span>
+                            )}
+                        </label>
                     );
                 })}
             </div>

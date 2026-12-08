@@ -10,6 +10,12 @@
         },
         {
             "type": "FiveCoreCompetencies",
+            "content": [
+                {
+                    "type": "Information",
+                    "text": "The five core competencies below are not required, however, can be selected to be included in your course syllabus. If you select any of the five core competencies, you will need to include them in your course learning outcomes."           
+                }
+            ],
             "competencies": [
               {   
                   "icon": "images/communication.png",
@@ -163,7 +169,7 @@
     },
     {
       "type": "Accordion",
-      "title": "Step 4: Summary",
+      "title": "Step 3: Summary",
       "content": [ 
           {
             "type": "informationText",

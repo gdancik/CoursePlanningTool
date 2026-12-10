@@ -44,7 +44,7 @@ export const FiveCoreCompetencies = ({
                             className={`
                                 core-competency-card
                                 relative cursor-pointer rounded-lg
-                                border-2 transition-colors duration-150
+                                border-4 transition-colors duration-150
                                 focus-within:ring-2 focus-within:ring-blue-400
                                 ${checked
                                     ? "!border-blue-500 !bg-blue-50"

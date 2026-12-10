@@ -41,7 +41,7 @@ columns_detailed_raw = {
     ],
 
     'learning_outcomes': [
-        'lo_elac_competencies',
+        'lo_elac_syllabus_json_checkboxes',
         'lo_which',
         'lo_how1',
         'lo_how2',

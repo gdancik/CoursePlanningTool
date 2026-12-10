@@ -10,28 +10,45 @@
         },
         {
             "type": "FiveCoreCompetencies",
+            "id": "lo_five_core_competencies",
+            "content": [
+                {
+                    "type": "Information",
+                    "text": "The five core competencies below are not required, however, can be selected to be included in your course syllabus. If you select any of the five core competencies, you will need to include them in your course learning outcomes."           
+                }
+            ],
             "competencies": [
               {   
-                  "icon": "images/communication.png",
+                "id": "communication",
+                "required":false,
+                "icon": "images/communication.png",
                   "alt": "Communication",
                   "content": "requires students to recognize and utilize the most appropriate means to address specific audiences in relevant contexts or genres in order to effectively inform or persuade."
               },
               {   
+                  "id": "creativity",
+                  "required":false, 
                   "icon": "images/creativity.png",
                   "alt": "Creativity",
                   "content": "is the ability to utilize skills and strategies to synthesize ideas, perspectives, information, or materials in original and self-aware ways and to use that synthesis to generate imaginative acts or products."
               },
               {
+                  "id": "critical_thinking",
+                  "required":false,
                   "icon": "images/critical_thinking.png",
                   "alt": "Critical Thinking",
                   "content": "is the analysis and evaluation of complex ideas, artifacts, information, and arguments as a basis for formulating a well-reasoned belief, judgement, or conclusion."
               },
               {
+                  "id": "ethical_reasoning",
+                  "required":false, 
                   "icon": "images/ethical_reasoning.png",
                   "alt": "Ethical Reasoning",
                   "content": "requires students to recognize ethical issues, identify their own ethical positions, and analyze other ethical perspectives in real-world situations in order to consider the impact of decisions and actions on other individuals, society, and the environment."
               },        
               {
+                  "id": "quantitative_literacy",
+                  "required":false,
                   "icon": "images/quantitative_literacy.png",
                   "alt": "Quantitative Literacy",
                   "content": "is competency in working with numerical data to reason or solve problems, the ability to make judgements and draw conclusions supported by quantitative evidence, and the ability to communicate those arguments utilizing quantitative tools."
@@ -163,7 +180,7 @@
     },
     {
       "type": "Accordion",
-      "title": "Step 4: Summary",
+      "title": "Step 3: Summary",
       "content": [ 
           {
             "type": "informationText",

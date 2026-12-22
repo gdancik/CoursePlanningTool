@@ -1,4 +1,4 @@
-import {updateCourseValues} from "./course/courseAPI";
+import { updateCourseValues } from "./course/courseAPI";
 import config from "../configs/courseConfig.json";
 
 // get_table_records
@@ -12,7 +12,7 @@ import config from "../configs/courseConfig.json";
 function get_table_records(mytable) {
 
     const ignore_last_column = mytable.querySelector('button') != null;
-         
+
     const rows = [...mytable.getElementsByTagName("tr")];
     const records = rows
         .map(row => {
@@ -27,7 +27,7 @@ function get_table_records(mytable) {
                 return textarea.value;
             });
         })
-        //.filter(row => row.join("") !== "");
+    //.filter(row => row.join("") !== "");
     return { [mytable.id]: JSON.stringify(records) };
 }
 
@@ -35,18 +35,18 @@ function get_table_records(mytable) {
 // returns array of objects {'title': '..', 'description', '...', 'rightValue':'...'}
 // with rightValue undefined if card contains only two inputs
 const processCard = (x) => {
-        let keys = ['title', 'description', 'rightValue'];    
-        let cards = [...x.getElementsByClassName('content-card')];
-        let objs = cards.map ( card => {
-            let values = [...card.querySelectorAll('input, textarea')].map( (input) => input.value);
-            let obj = Object.fromEntries(keys.map((key, i) => [key, values[i]]));             
-            if (obj['rightValue'] !== undefined) {
-                [obj['rightValue'], obj['description']] = [obj['description'], obj['rightValue']];
-            } 
-            return obj;
-        });
-        return objs;
-    }
+    let keys = ['title', 'description', 'rightValue'];
+    let cards = [...x.getElementsByClassName('content-card')];
+    let objs = cards.map(card => {
+        let values = [...card.querySelectorAll('input, textarea')].map((input) => input.value);
+        let obj = Object.fromEntries(keys.map((key, i) => [key, values[i]]));
+        if (obj['rightValue'] !== undefined) {
+            [obj['rightValue'], obj['description']] = [obj['description'], obj['rightValue']];
+        }
+        return obj;
+    });
+    return objs;
+}
 // returns a list of all checked checkboxes from element 'x',
 // or returns a string if 'x' has data-type set to "string" 
 function get_checkboxes(x) {
@@ -134,7 +134,6 @@ const saveData = async (ref, course_id, formData = {}) => {
         ...res_hidden,
         ...res_json,
     );
-
     if (config.log) {
         console.log("Payload to save:", combined);
     }

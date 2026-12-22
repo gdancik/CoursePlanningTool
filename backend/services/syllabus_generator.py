@@ -408,6 +408,36 @@ def generate_syllabus(doc: object, course_id:str, sheet_name: str, syllabus_stat
     if fr_dict == None: 
         logging.error(f'Course not found for course_id: {course_id} in sheet: {sheet_name}')
         return None
+
+        
+    # Generate selected ELAC competency definitions
+    competencies = fr_dict.pop(
+        "lo_elac_syllabus_json_checkboxes", []
+    ) or []
+
+    if isinstance(competencies, str):
+        competencies = json.loads(competencies)
+    if not isinstance(competencies, list):
+        competencies=[]
+
+    competencies = [
+        competency
+        for competency in competencies
+        if isinstance(competency, dict)
+        and "title" in competency
+        and "description" in competency
+    ]
+
+    generate_numbered_list(
+        doc,
+        "${lo_elac_definitions}",
+        [c["description"] for c in competencies],
+        [c["title"] + " " for c in competencies],
+        p_style="Bullet List"
+    )
+
+    # convert from list to string for specified columns
+    print('cp.to_string: ', cp.to_string)
     
     # convert from list to string for specified columns
     print('cp.to_string: ', cp.to_string) #debug

@@ -10,7 +10,7 @@
         },
         {
             "type": "FiveCoreCompetencies",
-            "id": "lo_five_core_competencies",
+            "id": "lo_elac_syllabus_json_checkboxes",
             "content": [
                 {
                     "type": "Information",
@@ -20,7 +20,7 @@
             "competencies": [
               {   
                 "id": "communication",
-                "required":false,
+                "required": false,
                 "icon": "images/communication.png",
                   "alt": "Communication",
                   "content": "requires students to recognize and utilize the most appropriate means to address specific audiences in relevant contexts or genres in order to effectively inform or persuade."

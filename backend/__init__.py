@@ -26,7 +26,7 @@ def create_app(config=Config):
                  "http://localhost:3000",
                  "https://127.0.0.1:3000",
                  "https://courseplanningtool2.pages.dev",
-                 "https://cfa936b2.courseplanningtool2.pages.dev"
+                 "https://dev.courseplanningtool2.pages.dev"
              ]
          }},
          supports_credentials=True

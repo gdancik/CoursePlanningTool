@@ -22,7 +22,7 @@ import { CourseScheduleWrapper } from "../../components/SyllabusComponents/Compo
 import { SidebarLayoutWrapper } from "../../components/SyllabusComponents/ComponentWrappers/SideBarWrapper";
 import { GradeTableWrapper } from "../../components/SyllabusComponents/ComponentWrappers/GradeTableWrapper";
 import LearningOutcomesCardsWrapper from "../../components/SyllabusComponents/ComponentWrappers/LearningOutcomesCardsWrapper";
-import {FiveCoreCompetencies} from "../../screens/SyllabusView/Learning Outcomes/LearningOutcomesComponents";
+import FiveCoreCompetenciesWrapper from "../../components/SyllabusComponents/ComponentWrappers/FiveCoreCompetenciesWrapper";
 import GradingPoliciesWrapper from "../../components/SyllabusComponents/ComponentWrappers/GradingPoliciesWrapper";
 import AssignmentsWrapper from "../../components/SyllabusComponents/ComponentWrappers/AssignmentsWrapper";
 import ChecklistComponentWrapper from "../../components/SyllabusComponents/ComponentWrappers/ChecklistComponentWrapper";
@@ -68,9 +68,7 @@ export const ComponentRegistry = {
     CompetencyTable1: CompetencyTableWrapper,
     CompetencyTable2: CompetencyTableWrapper,
     LearningOutcomesCards: LearningOutcomesCardsWrapper,
-    FiveCoreCompetencies: ({ component }: any) => (
-        <FiveCoreCompetencies five={component.competencies ?? []} />
-    ),
+    FiveCoreCompetencies: FiveCoreCompetenciesWrapper,
     AdditionalCompetencies: () => <AdditionalCompetencies />,
     BloomsTaxonomy: () => <BloomsTaxonomy />,
 

@@ -1,5 +1,6 @@
 /* Types.TS - All Type components currently used */
 import {CardData} from "../../components/SyllabusComponents/ContentCardSet";
+import { CoreCompetencyInterface } from "../../screens/SyllabusView/Learning Outcomes/FiveCoreCompetencies";
 
 export type ComponentTypes =
     | "Accordion"
@@ -250,9 +251,9 @@ export interface ChecklistComponentType extends BaseComponent {
     type: "ChecklistComponent";
 }
 
-export interface FiveCoreCompetenciesComponent extends BaseComponent {
+export interface FiveCoreCompetenciesComponent extends BaseComponent, WithId, WithContent {
     type: "FiveCoreCompetencies";
-    competencies?: any[]; // refine later if needed
+    competencies: CoreCompetencyInterface[]; // refine later if needed
 }
 
 export interface CompetencyTable1Component

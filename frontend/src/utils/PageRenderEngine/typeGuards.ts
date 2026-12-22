@@ -98,3 +98,30 @@ export function parseStringMatrix(value: unknown): string[][] | undefined {
 
     return undefined;
 }
+
+export function isStringArray(value: unknown): value is string[] {
+    return (
+        Array.isArray(value) &&
+        value.every((item: unknown) => typeof item === "string")
+    );
+}
+
+export function parseStringArray(value: unknown): string[] | undefined {
+    if (isStringArray(value)) {
+        return value;
+    }
+
+    if (typeof value === "string") {
+        try {
+            const parsed: unknown = JSON.parse(value);
+
+            if (isStringArray(parsed)) {
+                return parsed;
+            }
+        } catch {
+            return undefined;
+        }
+    }
+
+    return undefined;
+}
